@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Stablecoins — Guide Complet 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ───────────────────────────────────────────────
+   RESET & CUSTOM PROPERTIES (Conservés)
+─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:       #0D1B2A;
+  --navy-mid:   #1A3A5C;
+  --navy-card:  #132A45;
+  --teal:       #0891B2;
+  --teal-lt:    #22D3EE;
+  --mint:       #02C39A;
+  --white:      #FFFFFF;
+  --off-white:  #F0F4F8;
+  --light-blue: #BAE6FD;
+  --gray:       #94A3B8;
+  --dark-gray:  #334155;
+  --gold:       #F59E0B;
+  --orange:     #FB923C;
+  --red:        #EF4444;
+  --purple:     #9B59B6;
+  --ff-display: 'Playfair Display', Georgia, serif;
+  --ff-body:    'DM Sans', system-ui, sans-serif;
+  --ff-mono:    'DM Mono', monospace;
+  --radius:     12px;
+  --ease:       cubic-bezier(.4,0,.2,1);
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--navy); color: var(--white); line-height: 1.65; overflow-x: hidden; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 58px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  background: rgba(13,27,42,.92); backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(8,145,178,.22);
+}
+.nav-logo { font-family: var(--ff-display); font-size: 1.05rem; font-weight: 700; color: var(--teal-lt); text-decoration: none; letter-spacing: .03em; }
+.nav-logo span { color: var(--white); }
+.nav-links { display: flex; gap: .15rem; list-style: none; }
+.nav-links a { display: block; padding: .28rem .6rem; font-size: .65rem; font-weight: 500; color: var(--gray); text-decoration: none; border-radius: 6px; letter-spacing: .04em; transition: .25s var(--ease); text-transform: uppercase; }
+.nav-links a:hover, .nav-links a.active { color: var(--teal-lt); background: rgba(8,145,178,.12); }
+.nav-badge { font-family: var(--ff-mono); font-size: .68rem; color: var(--teal); border: 1px solid rgba(8,145,178,.35); padding: .18rem .6rem; border-radius: 20px; }
+
+/* ─── SECTIONS & UTILS ─── */
+section { padding: 6rem 2.5rem; position: relative; overflow: hidden; }
+.container { max-width: 1160px; margin: 0 auto; }
+.eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--ff-mono); font-size: .68rem; color: var(--teal-lt); letter-spacing: .14em; text-transform: uppercase; margin-bottom: .6rem; }
+.eyebrow::before { content:''; display:block; width:20px; height:2px; background:var(--teal); }
+.section-title { font-family: var(--ff-display); font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 700; line-height: 1.1; margin-bottom: .6rem; }
+.section-sub { color: var(--gray); max-width: 600px; margin-bottom: 2.8rem; }
+.divider { width: 44px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--teal), var(--mint)); margin-bottom: 2rem; }
+.bg-light { background: var(--off-white); }
+.bg-light .section-title, .bg-light h3, .bg-light h4 { color: var(--navy); }
+.bg-light .section-sub, .bg-light p { color: var(--dark-gray); }
+
+/* ─── NOUVELLES CLASSES POUR LES AJOUTS ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+/* Table Style */
+.table-wrap { width: 100%; overflow-x: auto; background: var(--navy-card); border-radius: var(--radius); border: 1px solid rgba(8,145,178,0.2); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+th { background: var(--navy-mid); color: var(--teal-lt); padding: 1rem; font-family: var(--ff-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
+td { padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--light-blue); }
+tr:last-child td { border-bottom: none; }
+.tag-network { padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+
+/* ─── HERO ─── */
+#hero { min-height: 100vh; display: flex; align-items: center; padding: 100px 2.5rem 5rem; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 65% 65% at 78% 18%, rgba(8,145,178,.2) 0%, transparent 60%), radial-gradient(ellipse 45% 45% at 18% 78%, rgba(2,195,154,.09) 0%, transparent 55%); }
+.hero-grid { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(8,145,178,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(8,145,178,.055) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 75%); }
+.hero-inner { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: center; }
+.hero-title { font-family: var(--ff-display); font-size: clamp(3rem, 6.5vw, 5.8rem); font-weight: 900; line-height: 1.02; letter-spacing: -.025em; margin-bottom: 1.5rem; }
+.hero-title .hi { color: var(--teal-lt); }
+.hero-desc { font-size: 1.08rem; color: var(--light-blue); max-width: 480px; line-height: 1.8; margin-bottom: 2.2rem; }
+.hero-btns { display: flex; gap: .85rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: .45rem; padding: .7rem 1.65rem; border-radius: 8px; font-family: var(--ff-body); font-size: .88rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: .3s var(--ease); border: none; }
+.btn-primary { background: var(--teal); color: var(--white); }
+.btn-outline { background: transparent; color: var(--light-blue); border: 1px solid rgba(186,230,253,.22); }
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+.stat-card { background: rgba(19,42,69,.75); border: 1px solid rgba(8,145,178,.2); border-radius: var(--radius); padding: 1.2rem; backdrop-filter: blur(10px); }
+.stat-val { font-family: var(--ff-display); font-size: 2rem; font-weight: 900; color: var(--teal-lt); line-height: 1; margin-bottom: .25rem; }
+.stat-lbl { font-size: .75rem; color: var(--gray); }
+
+/* ─── DEFINITION ─── */
+.def-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.def-box { background: rgba(26,58,92,.55); border: 1px solid rgba(8,145,178,.22); border-radius: var(--radius); padding: 1.8rem; }
+.pillars { display: flex; flex-direction: column; gap: .85rem; }
+.pillar { display: flex; align-items: flex-start; gap: 1rem; background: var(--navy-card); border: 1px solid rgba(8,145,178,.15); border-radius: 10px; padding: 1.1rem; transition: .3s var(--ease); }
+.pillar-icon { width: 40px; height: 40px; min-width: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+
+/* ─── TYPES & CARDS ─── */
+.types-grid, .usages-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+.type-card, .usage-card { background: var(--white); border-radius: var(--radius); padding: 1.5rem; box-shadow: 0 4px 24px rgba(0,0,0,.08); transition: .3s var(--ease); color: var(--navy); }
+.type-card h3, .usage-card h4 { font-family: var(--ff-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.type-icon, .usage-icon-wrap { font-size: 1.5rem; margin-bottom: 1rem; }
+
+/* ─── ACTEURS ─── */
+.acteur-row { display: grid; grid-template-columns: 2.8rem 1fr auto 1fr; align-items: center; gap: 1.5rem; background: var(--navy-card); border-radius: var(--radius); padding: 1.1rem 1.5rem; margin-bottom: 0.8rem; }
+.acteur-pct { font-family: var(--ff-display); font-size: 2.2rem; font-weight: 900; text-align: right; }
+.acteur-bar-bg { height: 6px; background: rgba(255,255,255,.08); border-radius: 3px; overflow: hidden; }
+.acteur-bar-fill { height: 100%; border-radius: 3px; transition: width 1.2s var(--ease); }
+
+/* ─── RISQUES (Améliorés avec De-peg) ─── */
+.risques-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.risk-item { background: var(--navy-card); border: 1px solid rgba(239,68,68,.15); padding: 1rem; border-radius: 10px; margin-bottom: 0.7rem; }
+.risk-item strong { color: var(--teal-lt); display: block; margin-bottom: 0.2rem; font-size: 0.8rem; }
+
+/* ─── TIMELINE ─── */
+.timeline-wrap { position: relative; padding: 2rem 0; }
+.timeline-line { position: absolute; left: 50%; width: 2px; height: 100%; background: var(--navy-mid); transform: translateX(-50%); }
+.tl-item { display: grid; grid-template-columns: 1fr 50px 1fr; align-items: center; margin-bottom: 2rem; }
+.tl-content { background: var(--navy-card); padding: 1.2rem; border-radius: var(--radius); border: 1px solid rgba(8,145,178,0.1); }
+
+/* ─── ANIMATIONS ─── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .hero-inner, .def-grid, .grid-2, .risques-grid, .tl-item { grid-template-columns: 1fr; }
+  .types-grid, .usages-grid, .grid-3 { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Stable<span>coins</span></a>
+  <ul class="nav-links">
+    <li><a href="#definition">Définition</a></li>
+    <li><a href="#depeg">Risques</a></li>
+    <li><a href="#rwa">RWA 2025</a></li>
+    <li><a href="#reseaux">Réseaux</a></li>
+    <li><a href="#audit">Vérification</a></li>
+    <li><a href="#acteurs">Marché</a></li>
+  </ul>
+  <span class="nav-badge">V2.0 EXPERT</span>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <p class="hero-kicker">Finance &amp; Crypto · Guide Expert</p>
+      <h1 class="hero-title">Les<br><span class="hi">Stable</span>coins</h1>
+      <p class="hero-desc">L'infrastructure monétaire du Web3. De la stabilité algorithmique aux actifs du monde réel (RWA).</p>
+      <div class="hero-btns">
+        <a href="#definition" class="btn btn-primary">Lire le guide ↓</a>
+        <a href="#depeg" class="btn btn-outline">Analyse des risques →</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card"><div class="stat-val">$170B+</div><div class="stat-lbl">Cap. Mondiale 2025</div></div>
+      <div class="stat-card"><div class="stat-val">5.2%</div><div class="stat-lbl">Rendement moyen RWA</div></div>
+      <div class="stat-card"><div class="stat-val">0.01s</div><div class="stat-lbl">Temps de settlement L2</div></div>
+      <div class="stat-card"><div class="stat-val">99.9%</div><div class="stat-lbl">Temps de Peg (USDC)</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="definition" class="bg-light">
+  <div class="container">
+    <p class="eyebrow">01 — Bases</p>
+    <h2 class="section-title">Qu'est-ce qu'un Stablecoin ?</h2>
+    <div class="divider"></div>
+    <div class="def-grid reveal">
+      <div class="def-box">
+        <p>Un <strong>stablecoin</strong> est un actif numérique conçu pour maintenir une parité fixe avec une monnaie fiduciaire (USD, EUR) ou une commodité (Or). Il sert de pont entre la finance traditionnelle et la blockchain.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><div class="pillar-icon">⚖️</div><div><h4>Parité</h4><p>Ancrage 1:1 via arbitrage ou réserve.</p></div></div>
+        <div class="pillar"><div class="pillar-icon">🔄</div><div><h4>Liquidité</h4><p>Échangeable 24/7 sans intermédiaire bancaire.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="depeg">
+  <div class="container">
+    <p class="eyebrow">02 — Sécurité</p>
+    <h2 class="section-title">Le Risque de De-pegging</h2>
+    <p class="section-sub">Pourquoi un stablecoin peut-il s'effondrer ? Analyse technique des vulnérabilités.</p>
+    <div class="divider"></div>
+    <div class="risques-grid reveal">
+      <div class="risk-item">
+        <strong>Bank Run Numérique</strong>
+        <p style="font-size: 0.85rem; color: var(--gray);">Une panique massive peut vider les piscines de liquidité (Liquidity Pools) plus vite que l'émetteur ne peut racheter les jetons.</p>
+      </div>
+      <div class="risk-item">
+        <strong>Risque d'Oracle</strong>
+        <p style="font-size: 0.85rem; color: var(--gray);">Pour les stablecoins crypto (DAI), si le flux de prix (Chainlink) échoue, le protocole ne peut plus liquider les positions à risque.</p>
+      </div>
+      <div class="risk-item">
+        <strong>Leçon de l'USDC (2023)</strong>
+        <p style="font-size: 0.85rem; color: var(--gray);">L'exposition aux banques traditionnelles (Silicon Valley Bank) a prouvé que même un stablecoin "sûr" dépend de la solvabilité bancaire.</p>
+      </div>
+      <div class="risk-item">
+        <strong>Spirale de la Mort (Algo)</strong>
+        <p style="font-size: 0.85rem; color: var(--gray);">Cas Terra/Luna : Quand la perte de confiance fait chuter l'actif de soutien, créant une impression infinie de jetons et l'effondrement total.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rwa" class="bg-light">
+  <div class="container">
+    <p class="eyebrow">03 — Tendance 2025</p>
+    <h2 class="section-title">L'essor des Stablecoins RWA</h2>
+    <p class="section-sub">La tokenisation des actifs réels transforme le cash statique en instrument de rendement.</p>
+    <div class="divider"></div>
+    <div class="grid-2 reveal">
+      <div class="def-box" style="background: white; border-color: #ddd;">
+        <h4 style="margin-bottom: 1rem; color: var(--navy);">Bons du Trésor sur Blockchain</h4>
+        <p style="font-size: 0.9rem;">En 2025, des géants comme BlackRock (BUIDL) émettent des stablecoins adossés à des obligations d'État US. L'utilisateur ne détient plus seulement un "dollar", mais un actif qui génère 4.5% à 5% d'intérêt.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar" style="background: white;"><div class="pillar-icon">📈</div><div><h4 style="color:var(--navy)">Yield Intégré</h4><p>Le rendement est distribué directement dans votre wallet (Rebasing ou Appréciation).</p></div></div>
+        <div class="pillar" style="background: white;"><div class="pillar-icon">🏛️</div><div><h4 style="color:var(--navy)">Cadre MiCA</h4><p>Conformité totale avec les régulateurs européens pour une protection accrue.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reseaux">
+  <div class="container">
+    <p class="eyebrow">04 — Infrastructure</p>
+    <h2 class="section-title">Où circulent les Stablecoins ?</h2>
+    <p class="section-sub">Le choix de la blockchain impacte directement vos frais et votre sécurité.</p>
+    <div class="divider"></div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Blockchain</th>
+            <th>Vitesse</th>
+            <th>Frais (Moy.)</th>
+            <th>Usage Principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-network" style="background:#627EEA; color:white;">Ethereum</span></td>
+            <td>12-15 sec</td>
+            <td>$5.00 - $50.00</td>
+            <td>Gros volumes / Institutionnel</td>
+          </tr>
+          <tr>
+            <td><span class="tag-network" style="background:#14F195; color:black;">Solana</span></td>
+            <td>< 1 sec</td>
+            <td>< $0.01</td>
+            <td>Paiements de détail / USDC</td>
+          </tr>
+          <tr>
+            <td><span class="tag-network" style="background:#FF0013; color:white;">Tron</span></td>
+            <td>3 sec</td>
+            <td>$1.00 - $2.00</td>
+            <td>Transferts USDT mondiaux</td>
+          </tr>
+          <tr>
+            <td><span class="tag-network" style="background:#0052FF; color:white;">Base (L2)</span></td>
+            <td>< 2 sec</td>
+            <td>< $0.05</td>
+            <td>Écosystème DeFi Consumer</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="audit" class="bg-light">
+  <div class="container">
+    <p class="eyebrow">05 — Éducation</p>
+    <h2 class="section-title">Comment vérifier les réserves ?</h2>
+    <p class="section-sub">Ne faites pas confiance, vérifiez (Don't trust, verify).</p>
+    <div class="divider"></div>
+    <div class="grid-3 reveal">
+      <div class="usage-card">
+        <div class="usage-icon-wrap">📄</div>
+        <h4>Attestations</h4>
+        <p>Consultez les rapports mensuels de cabinets comme <strong>Deloitte</strong> ou <strong>BDO</strong> sur les sites officiels de Circle ou Tether.</p>
+      </div>
+      <div class="usage-card">
+        <div class="usage-icon-wrap">🔗</div>
+        <h4>Chainlink PoR</h4>
+        <p>Certains actifs utilisent la <em>Proof of Reserve</em> on-chain, permettant de voir en temps réel si le collatéral existe.</p>
+      </div>
+      <div class="usage-card">
+        <div class="usage-icon-wrap">🛠️</div>
+        <h4>Etherscan</h4>
+        <p>Vérifiez le "Total Supply" d'un token directement sur l'explorateur pour détecter des émissions anormales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="acteurs">
+  <div class="container">
+    <p class="eyebrow">06 — Classement</p>
+    <h2 class="section-title">Dominance du Marché</h2>
+    <div class="divider"></div>
+    <div class="acteurs-list">
+      <div class="acteur-row reveal">
+        <div class="acteur-rank" style="color:var(--mint);">1</div>
+        <div class="acteur-info"><h4>Tether (USDT)</h4><div class="acteur-meta"><span class="acteur-cap">Cap : $120B+</span></div></div>
+        <div class="acteur-pct" style="color:var(--mint);">68%</div>
+        <div class="acteur-bar-wrap" style="width:100%"><div class="acteur-bar-bg"><div class="acteur-bar-fill" style="width:68%;background:var(--mint);"></div></div></div>
+      </div>
+      <div class="acteur-row reveal">
+        <div class="acteur-rank" style="color:var(--teal-lt);">2</div>
+        <div class="acteur-info"><h4>USD Coin (USDC)</h4><div class="acteur-meta"><span class="acteur-cap">Cap : $35B+</span></div></div>
+        <div class="acteur-pct" style="color:var(--teal-lt);">22%</div>
+        <div class="acteur-bar-wrap" style="width:100%"><div class="acteur-bar-bg"><div class="acteur-bar-fill" style="width:22%;background:var(--teal-lt);"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Stablecoins Expert 2025</strong> · Guide Interactif<br><br>
+  <span style="font-size:.72rem;">Les informations présentées ne constituent pas un conseil financier.</span>
+</footer>
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => io.observe(el));
+
+// Active nav highlight
+const secs = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = "";
+  secs.forEach(s => {
+    const top = s.offsetTop;
+    if (pageYOffset >= top - 60) { current = s.getAttribute('id'); }
+  });
+  links.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href').includes(current)) { l.classList.add('active'); }
+  });
+});
+
+// Bar animation
+const barSections = document.querySelectorAll('#acteurs');
+const barIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.acteur-bar-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => bar.style.width = w, 200);
+      });
+    }
+  });
+}, { threshold: 0.5 });
+barSections.forEach(s => barIO.observe(s));
+</script>
+
+</body>
+</html>
